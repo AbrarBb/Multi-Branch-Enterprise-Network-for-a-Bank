@@ -1,0 +1,37 @@
+! ===== TrustBank R1 - final configuration (Parts 1.a + 1.b + 1.c) =====
+! Router-PT. Paste in the CLI tab from the "Router>" prompt.
+! For Part 1.a only, leave out the "ip helper-address" line.
+enable
+configure terminal
+hostname R1
+interface fastethernet 0/0
+ description Main Branch LAN
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+interface fastethernet 1/0
+ description North Branch LAN
+ ip address 192.168.20.1 255.255.255.0
+ ip helper-address 192.168.10.3
+ no shutdown
+ exit
+interface serial 2/0
+ description Link L1 to R2
+ ip address 10.1.2.1 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+interface serial 3/0
+ description Link L2 to R3
+ ip address 10.1.3.1 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ network 10.1.2.0 0.0.0.3 area 0
+ network 10.1.3.0 0.0.0.3 area 0
+ end
+write memory

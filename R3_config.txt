@@ -1,0 +1,29 @@
+! ===== TrustBank R3 - final configuration (Parts 1.a + 1.b + 1.c) =====
+! Router-PT. For Part 1.a only, leave out the whole "interface fastethernet 0/0"
+! block and the "network 192.168.40.0 0.0.0.255 area 0" line.
+enable
+configure terminal
+hostname R3
+interface fastethernet 0/0
+ description East Branch LAN
+ ip address 192.168.40.1 255.255.255.0
+ ip helper-address 192.168.10.3
+ no shutdown
+ exit
+interface serial 2/0
+ description Link L2 to R1
+ ip address 10.1.3.2 255.255.255.252
+ no shutdown
+ exit
+interface serial 3/0
+ description Link L3 to R2
+ ip address 10.2.3.2 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ router-id 3.3.3.3
+ network 192.168.40.0 0.0.0.255 area 0
+ network 10.1.3.0 0.0.0.3 area 0
+ network 10.2.3.0 0.0.0.3 area 0
+ end
+write memory
